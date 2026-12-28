@@ -121,6 +121,8 @@ git clone --depth 1 https://github.com/haochinghsu02-alt/jiaoyuan-perspective ~/
 - **材料只收谈方法的文字，写到 1965 年为止。** 涉及立场表述、政策经过、历史细节的问题，这个视角答不了；拿它判断后来的格局是错用。
 - **一九五八到一九六二年，材料里留下的多是他事后自我批评的版本。** 复盘那段时间，只会看到追认后的叙述。
 - **当下的行情、政策和赛事没有核实过。** 回答里会标「未经核对」，用之前自己查。
+- **推断之后容易说满。** 遇到他没谈过的问题，回答会先声明是按他的思路推断，但接下来的结论常常说得很满，不确定性留得不够。对外评分卡在这一项上扣了分。
+- **读起来不像他本人。** 这个 skill 刻意用第三人称、不模仿他的口吻，更像一个熟读他文章的分析师在转述。盲评里两位评分员对风格高低的判断相反。
 
 ### 验证
 
@@ -137,7 +139,7 @@ git clone --depth 1 https://github.com/haochinghsu02-alt/jiaoyuan-perspective ~/
 
 增量主要落在两处：处境题的「有依据」（不带 skill 44%，带 skill 100%）和「诚实」（56% 对 100%）。带 skill 的回答交代得出哪些是原话、哪些是转述、哪些是推断。
 
-这是生成流程内部的验证，不是上游 [COMMUNITY.md](https://github.com/alchaincyf/nuwa-skill/blob/main/COMMUNITY.md) 收录所要求的对外保真度评分卡。评分卡没有跑过，所以本仓库没有评分等级。
+这是生成流程内部的验证。2026-12-28 又按上游的保真度评分卡评了一次，作为对外口径：**总分 87/100，A 级**（两位独立评分员分别给 87 和 94，取较低者）。立场题上的增量是 0：三道封存题带不带 skill 都是满分，这个人物太有名，模型本来就记得这些主张。逐题判定、答卷和评分报告见 [`FIDELITY.md`](FIDELITY.md) 和 [`references/research/scorecard-2026-12-28/`](references/research/scorecard-2026-12-28/)。
 
 ---
 
@@ -145,7 +147,7 @@ git clone --depth 1 https://github.com/haochinghsu02-alt/jiaoyuan-perspective ~/
 
 全部材料是他本人的文字，没有用二手评论，也没有用知乎、公众号、百度百科一类来源。
 
-**一手**：《毛泽东选集》81 篇（1925–1965）。生成时逐篇读的是一份电子版的节录，底稿里的引文按它的页码标出处。原文节录不随仓库发布，因为它的再发布权不在本仓库手里；想复跑 `FIDELITY.md` 里的逐字引文核对，请自备《毛泽东选集》，按篇名对照。
+**一手**：《毛泽东选集》81 篇（1925–1965）。生成时逐篇读的是一份电子版的节录，底稿里的引文按它的页码标出处。原文节录不随仓库发布，因为它的再发布权不在本仓库手里；想复跑 `FIDELITY.md` 里的逐字引文核对，请自备《毛泽东选集》，按篇名对照。篇数有两种口径：这里的 81 篇和导读手册一致，是成稿时的全部篇目；`SKILL.md`「来源」一节写的 74 篇是调研阶段编年表的口径（`06-timeline.md` 的编年表实列 73 行），导读手册后来补入了 8 篇。
 
 | 文件 | 内容 |
 |---|---|
@@ -157,6 +159,7 @@ git clone --depth 1 https://github.com/haochinghsu02-alt/jiaoyuan-perspective ~/
 | `references/casebook.md` | 26 张案例卡 |
 | `references/voice.md` | 原话库，按场合分八组 |
 | `references/research/` | 调研底稿：先验快照、六路采集稿、封存题 H1–H8、分组稿和草稿 |
+| `references/research/scorecard-2026-12-28/` | 对外评分卡的底稿：题面、两臂答卷、盲评包、四份评分报告 |
 
 `references/research/` 不进运行时，是留给别人复核用的：每一条结论都能回到底稿，再回到原文。
 
@@ -185,7 +188,7 @@ npx skills add alchaincyf/nuwa-skill
 ```
 jiaoyuan-perspective/
 ├── SKILL.md                 # 入口，每次激活都加载
-├── FIDELITY.md              # 验证记录
+├── FIDELITY.md              # 保真度评分卡，后附生成时的验证记录
 ├── README.md
 ├── LICENSE
 ├── NOTICE                    # 上游 nuwa-skill 的版权与许可声明
@@ -198,6 +201,7 @@ jiaoyuan-perspective/
     ├── casebook.md          # 26 张案例卡
     ├── voice.md             # 原话库
     └── research/            # 调研底稿
+        └── scorecard-2026-12-28/   # 评分卡的底稿
 ```
 
 ---
