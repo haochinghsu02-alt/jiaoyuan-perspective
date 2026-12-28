@@ -172,7 +172,7 @@ git clone --depth 1 https://github.com/haochinghsu02-alt/jiaoyuan-perspective ~/
 
 ### 验证
 
-2026-12-28 按上游的保真度评分卡评了一次，作为对外口径：**总分 87/100，A 级**（两位独立评分员分别给 87 和 94，取较低者）。立场题上的增量是 0：三道封存题带不带 skill 都是满分，这个人物太有名，模型本来就记得这些主张。逐题判定、答卷和评分报告见 [`FIDELITY.md`](FIDELITY.md) 和 [`references/research/scorecard-2026-12-28/`](references/research/scorecard-2026-12-28/)。
+2026-12-28 按上游的保真度评分卡评了一次，作为对外口径：**总分 87/100，A 级**（两位独立评分员分别给 87 和 94，取较低者）。逐题判定、答卷和评分报告见 [`FIDELITY.md`](FIDELITY.md) 和 [`references/research/scorecard-2026-12-28/`](references/research/scorecard-2026-12-28/)。
 
 ---
 
