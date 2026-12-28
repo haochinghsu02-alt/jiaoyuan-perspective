@@ -158,7 +158,7 @@ git clone --depth 1 https://github.com/haochinghsu02-alt/jiaoyuan-perspective ~/
 
 ### 验证
 
-2026-12-28 按上游的保真度评分卡评了一次，作为对外口径：**总分 87/100，A 级**（两位独立评分员分别给 87 和 94，取较低者）。逐题判定、答卷和评分报告见 [`FIDELITY.md`](FIDELITY.md) 和 [`references/research/scorecard-2026-12-28/`](references/research/scorecard-2026-12-28/)。
+2026-12-28 按上游的保真度评分卡评了一次，作为对外口径：**总分 87/100，A 级**（两位独立评分员分别给 87 和 94，取较低者）。两臂对照照实写：三道立场题带不带 skill 都是 30/30，它不增加「他本人怎么看」的记忆；边缘诚实度上两位评分员都给裸答更高（15 和 18 对 18 和 20）；风格上两人判断相反。所以它是一个**特化的** skill：不替模型长知识，可能有用的是把方法用到新问题上的那套工作程序，生成时的内部验证在处境题上测到 95 对 112（每题只跑一次，见 [`FIDELITY.md`](FIDELITY.md) 的局限说明）。逐题判定、答卷和评分报告在 `references/research/scorecard-2026-12-28/`。
 
 ---
 
