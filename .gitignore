@@ -1,0 +1,14 @@
+# OS / editor clutter
+.DS_Store
+Thumbs.db
+Desktop.ini
+._*
+*.swp
+*~
+
+# Python caches
+__pycache__/
+*.pyc
+
+# nuwa-skill writes this into its own directory after a version check
+.last-update-check
