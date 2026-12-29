@@ -241,7 +241,7 @@ git clone --depth 1 https://github.com/haochinghsu02-alt/jiaoyuan-perspective ~/
 - 任务题上有进步：处境题 95 对 112，辩论题 57 对 78，审稿题 43 对 56。进步集中在「有依据」（44% → 100%）和「诚实」（56% → 100%）：带 skill 的回答会先列要查什么，并交代哪些是原话、哪些是推断。
 - 这批证据的局限：每题只跑一次；评分和答题是同一种模型；量规考察的项和 skill 的指令有重合。它说明按这些标准做得更好，不等于已经证明对使用者更有帮助。
 
-- 题面、答卷、盲评包、评分和去身份日志在 `references/research/scorecard-2026-12-28/` 、`references/research/scorecard-2026-12-29/`、`references/research/test3-2026-12-29/`、`references/research/test4-2026-12-29/` 和 `references/research/test5-2026-12-29/`。上游 `quality_check.py` 必要件全过；`community_check.py --check-repo haochinghsu02-alt/jiaoyuan-perspective` 7 项全 ✅。
+  题面、答卷、盲评包、评分和去身份日志在 `references/research/scorecard-2026-12-28/` 、`references/research/scorecard-2026-12-29/`、`references/research/test3-2026-12-29/`、`references/research/test4-2026-12-29/` 和 `references/research/test5-2026-12-29/`。上游 `quality_check.py` 必要件全过；`community_check.py --check-repo haochinghsu02-alt/jiaoyuan-perspective` 7 项全 ✅。
 ---
 
 ## 调研来源与验证
