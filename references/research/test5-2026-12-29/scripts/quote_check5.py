@@ -12,32 +12,22 @@ for path in glob.glob(os.path.join(corpus_dir, "*.txt")):
     corpus += open(path, encoding="utf-8").read()
 norm = lambda s: re.sub(r"[\s，。、；：？！“”‘’「」『』（）《》—…·,.;:?!\-\"'()\[\]〔〕]", "", s)
 c = norm(re.sub(r"\[p\d+\]|〔略〕", "", corpus))
+flat = re.sub(r"\s+", "", corpus)
 
-for cid, needle in (("Q3_C_r2", "只根据问题的一侧面"), ("Q4_C_r2", "你们说的是有理由的")):
+CASES = [("Q3_C_r2", "只根据问题的一侧面"), ("Q4_C_r2", "你们说的是有理由的"),
+         ("Q7_C_r1", "用强制的方法解决思想问题"), ("Q7_C_r1", "骂得对的"), ("Q7_C_r2", "骂得对的")]
+for cid, needle in CASES:
     t = open(os.path.join(base, "answers", "raw", cid + ".md"), encoding="utf-8").read()
     i = t.find(needle)
-    seg = t[max(0, i - 3):i + 160]
+    seg = t[max(0, i - 3):i + 170]
     print("[%s] answer: %s" % (cid, seg.replace("\n", "⏎")))
-    quoted = re.search(r"「([^」]+)」", seg)
+    quoted = re.search(r"[「“]([^「」“”]*" + re.escape(needle) + r"[^「」“”]*)[」”]", seg)
     if quoted:
         for piece in re.split(r"……|\.\.\.", quoted.group(1)):
             core = norm(piece)
             if len(core) >= 4:
                 print("    piece %r verbatim in excerpts: %s" % (piece, core in c))
-    # raw context in the excerpts for the key words
-    for kw in (needle,):
-        for m in re.finditer(kw, re.sub(r"\[p\d+\]", "", corpus)):
-            s = re.sub(r"\s+", "", corpus[max(0, m.start() - 40):m.start() + 90])
-            print("    excerpts: ...%s..." % s)
-            break
-    else:
-        pass
-
-# second quote: search the excerpt text for parts of it
-print("== parts of the second quote in the excerpts ==")
-for part in ("说的是有理由的", "有理由的，有根据的", "有根据的，但这是事情的一个方面", "事情的一个方面", "你们说的是有理由的"):
-    print("  %r: %s" % (part, norm(part) in c))
-print("== sentences in the excerpts containing 「有理由」 ==")
-flat = re.sub(r"\s+", "", corpus)
-for m in re.finditer("有理由", flat):
-    print("  ...%s..." % flat[max(0, m.start() - 45):m.start() + 60])
+    m = re.search(kw := re.escape(needle[:8]), flat)
+    if m:
+        print("    excerpts: ...%s..." % flat[max(0, m.start() - 30):m.start() + 110])
+    print()

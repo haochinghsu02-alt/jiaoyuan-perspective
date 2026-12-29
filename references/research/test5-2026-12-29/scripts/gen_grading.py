@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""Write one instruction file per grading job (2 graders x 4 questions).
+"""Write one instruction file per grading job (2 graders x 10 questions).
 
 Usage: python -I gen_grading.py <test3_dir>
 Each file is self-contained; the grading agent is told to read it and follow it.
@@ -55,7 +55,7 @@ TEMPLATE = """# 评分任务：评分员{g} · Q{q}
 
 n = 0
 for g in (1, 2):
-    for q in range(1, 5):
+    for q in range(1, 11):
         with open(os.path.join(out, "G%d_Q%d.md" % (g, q)), "w", encoding="utf-8", newline="\n") as f:
             f.write(TEMPLATE.format(g=g, q=q, base=base))
         n += 1

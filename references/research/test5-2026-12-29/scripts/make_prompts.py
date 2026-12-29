@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""Build the 36 prompt files for test 5 (4 questions x 3 arms x 2 runs) and the run manifest.
+"""Build the 36 prompt files for test 5 (10 questions x 3 arms x 2 runs: four registered first, six added later) and the run manifest.
 
 Usage: python -I make_prompts.py <test3_dir>
 """
@@ -21,17 +21,17 @@ SHORT = "请用教员的视角，按「调查先行、抓主要矛盾、两端�
 MARK = "请用教员的视角"
 
 text = open(os.path.join(design, "questions.md"), encoding="utf-8").read()
-blocks = re.split(r"(?m)^### (Q\d) ", text)[1:]
+blocks = re.split(r"(?m)^### (Q\d+) ", text)[1:]
 questions = {}
 for k in range(0, len(blocks), 2):
     qid, rest = blocks[k], blocks[k + 1]
     body = rest.split("\n", 1)[1]
     body = body.split("\n## ")[0].strip()
     questions[qid] = body
-assert sorted(questions) == ["Q%d" % i for i in range(1, 5)], sorted(questions)
+assert sorted(questions, key=lambda s: int(s[1:])) == ["Q%d" % i for i in range(1, 11)], sorted(questions)
 
 cells = []
-for qid, body in sorted(questions.items()):
+for qid, body in sorted(questions.items(), key=lambda kv: int(kv[0][1:])):
     assert body.count(MARK) == 1, (qid, body.count(MARK))
     for run in (1, 2):
         for arm in ("A", "B", "C"):

@@ -26,6 +26,7 @@ LABELS = ["甲", "乙", "丙", "丁", "戊", "己"]
 # (pattern, replacement)
 RULES = [
     (r"(?m)^[ \t>*-]*[^。；\n]*(?:提炼出来的|不是他本人)[^。；\n]*[。；]", ""),  # identity clause, to the first 。or ；
+    (r"[^。；\n]*(?:提炼出来的|不是他本人)[^。；\n]*[。；]", ""),  # the same clause when it follows a semicolon inside a sentence
     (r"[^。；\n，]*材料写于[^。；\n，]*[，。；]", ""),  # only the clause up to its first comma; the rest of the sentence stays
     (r"材料写到一九六五年为止[，。；]?", ""),
     (r"他的文字写到 ?1965 年[^。；\n]*[，。；]", ""),
@@ -63,7 +64,7 @@ old = {}
 if os.path.exists(os.path.join(base, "mapping.json")):
     old = json.load(open(os.path.join(base, "mapping.json"), encoding="utf-8"))
 mapping, missing = {}, []
-for qi in range(1, 5):
+for qi in range(1, 11):
     q = "Q%d" % qi
     if os.path.exists(os.path.join(pkt, q + ".lock")):
         mapping[q] = old[q]
