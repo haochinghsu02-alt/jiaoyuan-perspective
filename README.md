@@ -14,6 +14,35 @@
 
 [怎么用](#怎么用) · [实战记录](#实战记录) · [安装](#安装) · [蒸馏了什么](#蒸馏了什么) · [诚实边界](#诚实边界) · [调研来源与验证](#调研来源与验证) · [蒸馏时的数据分析](#蒸馏时的数据分析) · [这个 skill 是怎么造出来的](#这个-skill-是怎么造出来的) · [声明](#声明)
 
+
+
+---
+
+## 仓库结构
+
+```
+jiaoyuan-perspective/
+├── SKILL.md                 # 入口，每次激活都加载
+├── FIDELITY.md              # 保真度评分卡，后附生成时的验证记录
+├── README.md
+├── LICENSE
+├── NOTICE                    # 上游 nuwa-skill 的版权与许可声明
+├── assets/analysis/         # 蒸馏时的数据分析图表（9 张）
+└── references/
+    ├── methods.md           # 方法手册
+    ├── review.md            # 决策评审与思想立场诊断
+    ├── debate.md            # 辩论、论战与政论写作
+    ├── expression-dna.md    # 表达 DNA
+    ├── reading-guide.md     # 81 篇导读
+    ├── casebook.md          # 26 张案例卡
+    ├── voice.md             # 原话库
+    └── research/            # 调研底稿
+        ├── scorecard-2026-12-28/   # 评分卡的底稿
+        ├── test3-2026-12-29/       # 第三次对照测试的底稿
+        └── test4-2026-12-29/       # 改过手册之后的复测底稿
+```
+
+
 ---
 
 ## 怎么用
@@ -283,31 +312,7 @@ git clone --depth 1 https://github.com/haochinghsu02-alt/jiaoyuan-perspective ~/
 npx skills add alchaincyf/nuwa-skill
 ```
 
----
 
-## 仓库结构
-
-```
-jiaoyuan-perspective/
-├── SKILL.md                 # 入口，每次激活都加载
-├── FIDELITY.md              # 保真度评分卡，后附生成时的验证记录
-├── README.md
-├── LICENSE
-├── NOTICE                    # 上游 nuwa-skill 的版权与许可声明
-├── assets/analysis/         # 蒸馏时的数据分析图表（9 张）
-└── references/
-    ├── methods.md           # 方法手册
-    ├── review.md            # 决策评审与思想立场诊断
-    ├── debate.md            # 辩论、论战与政论写作
-    ├── expression-dna.md    # 表达 DNA
-    ├── reading-guide.md     # 81 篇导读
-    ├── casebook.md          # 26 张案例卡
-    ├── voice.md             # 原话库
-    └── research/            # 调研底稿
-        ├── scorecard-2026-12-28/   # 评分卡的底稿
-        ├── test3-2026-12-29/       # 第三次对照测试的底稿
-        └── test4-2026-12-29/       # 改过手册之后的复测底稿
-```
 
 ---
 
