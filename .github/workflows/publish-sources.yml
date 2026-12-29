@@ -1,0 +1,48 @@
+name: 2027-01-01 发布《毛泽东选集》正文节录
+
+# 引文所据的正文节录（81 篇）暂存在私有仓库 haochinghsu02-alt/jiaoyuan-sources，
+# 作者逝世后五十年的使用权保护期到 2026-12-31 为止，所以定在北京时间 2027-01-01 00:25
+# 由这里自动并入，不靠作者本机开机。也允许手动触发（workflow_dispatch），但日期不到会直接失败。
+
+on:
+  schedule:
+    - cron: "25 16 31 12 *"   # UTC，即北京时间 2027-01-01 00:25
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  publish:
+    if: github.event_name == 'workflow_dispatch' || github.event.schedule == '25 16 31 12 *'
+    runs-on: ubuntu-latest
+    steps:
+      - name: 北京时间还没到 2027-01-01 就不跑
+        run: |
+          now=$(TZ=Asia/Shanghai date +%s)
+          target=$(TZ=Asia/Shanghai date -d "2027-01-01 00:00:00" +%s)
+          echo "now: $(TZ=Asia/Shanghai date), target: 2027-01-01 00:00:00 Asia/Shanghai"
+          [ "$now" -ge "$target" ] || { echo "还没到 2027-01-01，不发布"; exit 1; }
+
+      - uses: actions/checkout@v4
+        with:
+          path: public
+
+      - name: 从私有仓库取节录
+        uses: actions/checkout@v4
+        with:
+          repository: haochinghsu02-alt/jiaoyuan-sources
+          ssh-key: ${{ secrets.SOURCES_DEPLOY_KEY }}
+          path: sources
+
+      - name: 复制节录并改说明
+        run: python3 public/.github/scripts/publish_sources.py public sources
+
+      - name: 提交并推送
+        run: |
+          cd public
+          git config user.name "haochinghsu02-alt"
+          git config user.email "289333511+haochinghsu02-alt@users.noreply.github.com"
+          git add -A
+          git commit -m "收进《毛泽东选集》正文节录（81 篇），引文所据的原文随仓库发布"
+          git push
